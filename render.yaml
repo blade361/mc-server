@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: mc-panel
+    runtime: docker
+    plan: 1c-2g
+    healthCheckPath: /favicon.ico
+    maxShutdownDelaySeconds: 120
+    envVars:
+      - {key: PLAYIT_SECRET_KEY, sync: false}
+      - {key: GAMEMODE, value: ""}
+      - {key: GEYSER_BEDROCK_TRANSPORT, value: nethernet}
+      - {key: GEYSER_BEDROCK_SIGNALING_MODE, value: nxs}
+      - {key: GEYSER_BEDROCK_SIGNALING_NXS_ENDPOINT, value: "https://nethernet.playit.gg"}
+      - {key: GEYSER_BEDROCK_SIGNALING_STUN_DISCOVERY, value: "false"}
+      - {key: GEYSER_JAVA_AUTH_TYPE, value: floodgate}
+      - {key: GEYSER_BEDROCK_SIGNALING_NXS_TOKEN, sync: false}
+    disk: {name: data, mountPath: /data, sizeGB: 10}
