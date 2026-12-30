@@ -4,7 +4,6 @@ services:
     runtime: docker
     plan: 1c-2g
     healthCheckPath: /favicon.ico
-    maxShutdownDelaySeconds: 120
     envVars:
       - {key: PLAYIT_SECRET_KEY, sync: false}
       - {key: GAMEMODE, value: ""}
